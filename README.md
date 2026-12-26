@@ -121,8 +121,8 @@ by `build.sh` from the upstream source archives named and checksummed in it, plu
 ## Trying it off the device
 
 ```
-apps/netsurf/build.sh host                      # needs the host's curl, openssl, png, jpeg, freetype, expat headers
-apps/netsurf/sim.sh https://example.com/ /tmp/out.pgm 10    # "" for the start page
+build.sh host                      # needs the host's curl, openssl, png, jpeg, freetype, expat headers
+sim.sh https://example.com/ /tmp/out.pgm 10    # "" for the start page
 ```
 
 `sim.sh` runs the same code on a pretend panel (`EROS_FB_SIM`): the screen goes to the PGM file,
@@ -134,3 +134,10 @@ apps/netsurf/sim.sh https://example.com/ /tmp/out.pgm 10    # "" for the start p
   parts only hardware can show (sleep and wake, a real USB keyboard, Rosie's mouse).
 - A history list and a text size control in the app (`scale` in `Choices` for now).
 - Keyboard layouts other than US on a USB keyboard.
+
+## Releases
+
+A push to `main` with a new version in `app.toml` is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.

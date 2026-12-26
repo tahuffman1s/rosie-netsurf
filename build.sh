@@ -1,14 +1,14 @@
 #!/bin/sh
 # Builds the NetSurf app: NetSurf's framebuffer front end with the eros surface
-# (apps/netsurf/eros), as one static armv7 musl binary, and stages what the package holds.
+# (eros), as one static armv7 musl binary, and stages what the package holds.
 #
-#   apps/netsurf/build.sh            build everything; leaves
+#   build.sh            build everything; leaves
 #                                      target/<rust target>/release/netsurf         the binary
 #                                      target/<rust target>/release/netsurf.files/  res/ (fonts, CA
 #                                                                                   certificates, ...)
 #                                    which `xtask package` puts into the package with app.toml
-#   apps/netsurf/build.sh deps       only the libraries NetSurf needs
-#   apps/netsurf/build.sh host       a build for this computer, for apps/netsurf/sim.sh
+#   build.sh deps       only the libraries NetSurf needs
+#   build.sh host       a build for this computer, for sim.sh
 #
 # Needs: make, gcc, perl, curl, tar, patch, flex, bison and libpng with its headers (host:
 # NetSurf converts its toolbar pictures with a tool it builds), and the Bootlin toolchain the
@@ -18,7 +18,7 @@
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-ROOT=$(cd "$HERE/../.." && pwd)
+ROOT=$(cd "$HERE" && pwd)
 W=${NETSURF_WORK:-$ROOT/target/netsurf}
 DL=$W/dl
 SRC=$W/src
@@ -283,7 +283,7 @@ stage() {
 }
 
 # For this computer, with its own libraries (curl, openssl, png, jpeg, freetype, expat):
-# the app folder apps/netsurf/sim.sh runs, target/netsurf/host-app.
+# the app folder sim.sh runs, target/netsurf/host-app.
 host() {
     host_tools
     netsurf_src "$W/host-src"
